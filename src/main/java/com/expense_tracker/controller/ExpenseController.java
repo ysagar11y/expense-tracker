@@ -9,6 +9,7 @@ import com.expense_tracker.service.ExpenseService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -17,7 +18,7 @@ import java.net.URI;
 
 
 @RestController
-@RequestMapping("/v1/expense")
+@RequestMapping("/v1/expenses")
 public class ExpenseController {
 
     private final ExpenseService expenseService;
@@ -34,7 +35,7 @@ public class ExpenseController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<ExpenseResponse>> getAllExpense(@RequestParam(required = false) ExpenseCategory expenseCategory, Pageable pageable){
+    public ResponseEntity<Page<ExpenseResponse>> getAllExpense(@RequestParam(required = false) ExpenseCategory expenseCategory, @PageableDefault(sort = "id") Pageable pageable){
         Page<ExpenseResponse> expenseResponses = expenseService.getAllExpenses(expenseCategory,pageable);
         return ResponseEntity.ok(expenseResponses);
     }

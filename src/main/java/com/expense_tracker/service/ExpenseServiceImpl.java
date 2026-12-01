@@ -58,7 +58,6 @@ public class ExpenseServiceImpl implements ExpenseService {
         expense.setAmount(expenseRequest.amount());
         expense.setExpenseCategory(expenseRequest.expenseCategory());
         expense.setExpenseDate(expenseRequest.expenseDate());
-        expenseRepository.save(expense);
         return ExpenseResponse.from(expense);
     }
 

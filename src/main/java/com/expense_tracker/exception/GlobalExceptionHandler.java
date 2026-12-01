@@ -21,7 +21,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(ExpenseNotFoundException.class)
-    public ResponseEntity<ProblemDetail> HandleExpenseNotFound(ExpenseNotFoundException ex){
+    public ResponseEntity<ProblemDetail> handleExpenseNotFound(ExpenseNotFoundException ex){
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         return ResponseEntity.of(problemDetail).build();
     }
