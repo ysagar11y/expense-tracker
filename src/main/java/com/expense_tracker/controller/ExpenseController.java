@@ -2,10 +2,10 @@ package com.expense_tracker.controller;
 
 import com.expense_tracker.dto.ExpenseRequest;
 import com.expense_tracker.dto.ExpenseResponse;
-import com.expense_tracker.entity.Expense;
+
 import com.expense_tracker.entity.ExpenseCategory;
 import com.expense_tracker.service.ExpenseService;
-import com.expense_tracker.service.ExpenseServiceImpl;
+
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.LinkedHashMap;
+
 
 @RestController
-@RequestMapping(value = "/v1/expense")
+@RequestMapping("/v1/expense")
 public class ExpenseController {
 
     private final ExpenseService expenseService;

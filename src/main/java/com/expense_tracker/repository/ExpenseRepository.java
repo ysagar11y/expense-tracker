@@ -1,4 +1,4 @@
-package com.expense_tracker.respository;
+package com.expense_tracker.repository;
 
 import com.expense_tracker.entity.Expense;
 import com.expense_tracker.entity.ExpenseCategory;

@@ -5,14 +5,12 @@ import com.expense_tracker.dto.ExpenseResponse;
 import com.expense_tracker.entity.Expense;
 import com.expense_tracker.entity.ExpenseCategory;
 import com.expense_tracker.exception.ExpenseNotFoundException;
-import com.expense_tracker.respository.ExpenseRepository;
+import com.expense_tracker.repository.ExpenseRepository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.awt.*;
 
 @Service
 @Transactional()
@@ -30,14 +28,14 @@ public class ExpenseServiceImpl implements ExpenseService {
         Page<Expense> safePage = expenseCategory != null
                 ? expenseRepository.findByExpenseCategory(expenseCategory, pageable)
                 : expenseRepository.findAll(pageable);
-        return safePage.map(ExpenseResponse::form);
+        return safePage.map(ExpenseResponse::from);
     }
 
     @Transactional(readOnly = true)
     @Override
     public ExpenseResponse getExpenseById(Long id) {
         Expense expense = findOrThrow(id);
-        return ExpenseResponse.form(expense);
+        return ExpenseResponse.from(expense);
     }
 
     @Override
@@ -52,7 +50,7 @@ public class ExpenseServiceImpl implements ExpenseService {
                 .expenseDate(expenseRequest.expenseDate())
                 .build();
         expenseRepository.save(expense);
-        return ExpenseResponse.form(expense);
+        return ExpenseResponse.from(expense);
     }
 
     @Override
@@ -63,7 +61,7 @@ public class ExpenseServiceImpl implements ExpenseService {
         expense.setExpenseCategory(expenseRequest.expenseCategory());
         expense.setExpenseDate(expenseRequest.expenseDate());
         expenseRepository.save(expense);
-        return ExpenseResponse.form(expense);
+        return ExpenseResponse.from(expense);
     }
 
     @Override

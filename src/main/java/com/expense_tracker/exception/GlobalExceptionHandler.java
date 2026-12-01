@@ -30,10 +30,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
 
     @ExceptionHandler(PropertyReferenceException.class)
-    public ResponseEntity<ProblemDetail> HandlePropertyReference(PropertyReferenceException ex){
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,ex.getMessage());
+    public ResponseEntity<ProblemDetail> handlePropertyReference(PropertyReferenceException ex) {
+        String message = "Unknown sort property '" + ex.getPropertyName() + "'";
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, message);
+        problemDetail.setTitle("Bad Request");
         return ResponseEntity.of(problemDetail).build();
     }
+
 
 
     @Override

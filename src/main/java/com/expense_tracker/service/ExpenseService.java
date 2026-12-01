@@ -8,13 +8,13 @@ import org.springframework.data.domain.Pageable;
 
 
 public interface ExpenseService {
-    public Page<ExpenseResponse> getAllExpenses(ExpenseCategory expenseCategory, Pageable pageable);
+     Page<ExpenseResponse> getAllExpenses(ExpenseCategory expenseCategory, Pageable pageable);
 
-    public ExpenseResponse getExpenseById(Long id);
+     ExpenseResponse getExpenseById(Long id);
 
-    public ExpenseResponse createExpense(ExpenseRequest expenseRequest);
+     ExpenseResponse createExpense(ExpenseRequest expenseRequest);
 
-    public ExpenseResponse updateExpense(ExpenseRequest expenseRequest, Long id);
+     ExpenseResponse updateExpense(ExpenseRequest expenseRequest, Long id);
 
-    public void deleteExpense(Long id);
+     void deleteExpense(Long id);
 }
