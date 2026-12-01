@@ -40,9 +40,7 @@ public class ExpenseServiceImpl implements ExpenseService {
 
     @Override
     public ExpenseResponse createExpense(ExpenseRequest expenseRequest) {
-        ExpenseCategory status = expenseRequest.expenseCategory() != null
-                ? expenseRequest.expenseCategory()
-                : ExpenseCategory.HOUSE;
+        ExpenseCategory status = expenseRequest.expenseCategory();
         Expense expense = Expense.builder()
                 .title(expenseRequest.title())
                 .amount(expenseRequest.amount())
@@ -70,7 +68,7 @@ public class ExpenseServiceImpl implements ExpenseService {
         expenseRepository.delete(expense);
     }
 
-    public Expense findOrThrow(Long id){
+    private Expense findOrThrow(Long id){
         return expenseRepository.findById(id).orElseThrow(()-> new ExpenseNotFoundException("Expense not found with id: " + id));
     }
 }
