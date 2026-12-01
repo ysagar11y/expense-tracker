@@ -1,0 +1,41 @@
+### Create expense (expect 201 Created + Location header)
+POST http://localhost:9191/v1/expense
+Content-Type: application/json
+
+{"title":"Electricity bill","amount":1450.00,"expenseCategory":"HOUSE","expenseDate":"2026-11-15"}
+
+### Get expense by ID (expect 200 OK)
+GET http://localhost:9191/v1/expense/4
+
+### Update expense by ID (expect 200 OK; created_at unchanged)
+PUT http://localhost:9191/v1/expense/4
+Content-Type: application/json
+
+{"title":"Electricity bill updated","amount":1500.00,"expenseCategory":"HOUSE","expenseDate":"2026-11-15"}
+
+### List all expenses (expect 200 OK)
+GET http://localhost:9191/v1/expense
+
+### List expenses with HOUSE category filter (expect 200 OK)
+GET http://localhost:9191/v1/expense?expenseCategory=HOUSE
+
+### List expenses with TRAVEL category filter (expect 200 OK)
+GET http://localhost:9191/v1/expense?expenseCategory=TRAVEL
+
+### List expenses with invalid category NOPE (expect 400 Bad Request)
+GET http://localhost:9191/v1/expense?expenseCategory=NOPE
+
+### Get missing expense ID (expect 404 Not Found)
+GET http://localhost:9191/v1/expense/999999
+
+### Create expense with validation errors (expect 400 Bad Request)
+POST http://localhost:9191/v1/expense
+Content-Type: application/json
+
+{"title":"","amount":-10.00,"expenseCategory":null,"expenseDate":"2099-01-01"}
+
+### Create expense with broken JSON (expect 400 Bad Request)
+POST http://localhost:9191/v1/expense
+Content-Type: application/json
+
+{"title":"broken json"
